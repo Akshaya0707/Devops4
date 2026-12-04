@@ -4,7 +4,8 @@ jobs:
  say-hello:
   runs-on: ubuntu-latest
   steps:
-    - name: print a message
-      run: echo this is devops class
     - name: this is multistep
-      run: echo executing multistep commands
+      run: |
+        echo executing multistep commands
+        echo multiline command
+        touch sample.txt
