@@ -1,11 +1,10 @@
 name: hello workflow
-on: workflow_dispatch
+on: push
 jobs:
- say-hello:
+ checkout:
   runs-on: ubuntu-latest
   steps:
-    - name: this is multistep
-      run: |
-        echo executing multistep commands
-        echo multiline command
-        touch sample.txt
+    - name: clone the repository
+      uses: actions/checkout@v7
+    - name: print a message
+      run: echo succesfully cloned
