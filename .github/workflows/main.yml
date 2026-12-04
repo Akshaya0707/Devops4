@@ -6,3 +6,5 @@ jobs:
   steps:
     - name: print a message
       run: echo this is devops class
+    - name: this is multistep
+      run: echo executing multistep commands
