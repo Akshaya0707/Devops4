@@ -1,4 +1,4 @@
-name: multi-job
+name: multi-job-test
 on: push
 jobs:
   build:
