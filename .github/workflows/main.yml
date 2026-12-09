@@ -6,19 +6,8 @@ jobs:
     steps:
      - name: print a message
        run: echo build success!
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-     - name: print a message
-       run: echo test success!
-  push:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-     - name: print a message
-       run: echo push success!
   deploy:
+    if: github.ref == 'ref/head/feature'
     needs: push
     runs-on: ubuntu-latest
     steps:
