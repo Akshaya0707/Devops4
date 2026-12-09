@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
      - name: print a message
-       run: echo build success!
+       run: build success!
   test:
     needs: build
     runs-on: ubuntu-latest
