@@ -11,15 +11,15 @@ jobs:
      - name: upload
        uses: actions/upload-artifact@v7
        with:
-        name: build file
+        name: build-file
         path: output/ 
- deploy:
+  deploy:
     needs: build
     runs-on: ubuntu-latest
     steps:
      - name: dowload
        uses: actions/download-artifact@v7
        with:
-        name: build file
+        name: build-file
      - name: Read file content
        run: cat hello.txt
