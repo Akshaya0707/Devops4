@@ -11,8 +11,8 @@ jobs:
      - name: upload
        uses: actions/upload-artifact@v7
        with:
-         name: build file
-         path: output/ 
+        name: build file
+        path: output/ 
  deploy:
     needs: build
     runs-on: ubuntu-latest
