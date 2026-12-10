@@ -17,6 +17,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
      - name: print a message
-       env:
-         course: Devops
-      run: echo ${{secrets.AWS_ACCESS_KEY}} && echo ${{secrets.AWS_SECRET_KEY}}
+       run: echo ${{secrets.AWS_ACCESS_KEY}} && echo ${{secrets.AWS_SECRET_KEY}}
