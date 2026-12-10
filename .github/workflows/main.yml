@@ -4,23 +4,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-     - name: print a message
-       run: build success!
-  test:
+     - name: create sample file
+       run: |
+        mkdir output
+        echo hello artifact action > output/hello.txt
+     - name: upload
+       uses: actions/upload-artifact@v7
+       with:
+         name: build file
+         path: output/ 
+ deploy:
     needs: build
     runs-on: ubuntu-latest
     steps:
-     - name: print a message
-       run: echo test success!
-  push:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-     - name: print a message
-       run: echo push success!
-  deploy:
-    needs: push
-    runs-on: ubuntu-latest
-    steps:
-     - name: print a message
-       run: echo deploy success!
+     - name: dowload
+       uses: actions/download-artifact@v7
+       with:
+        name: build file
+     - name: Read file content
+       run: cat hello.txt
