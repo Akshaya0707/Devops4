@@ -11,7 +11,7 @@ jobs:
      - name: print a message
        run: |
         echo this is $topic 
-        echo trainer name $trainer
+        echo trainer name $trainer $GITHUB_REPOSITORY
   deploy:
     needs: build
     runs-on: ubuntu-latest
