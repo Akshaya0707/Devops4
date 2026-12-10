@@ -1,25 +1,22 @@
 name: multi-job-test
 on: push
+env: 
+  topic: gh-variable
 jobs:
   build:
     runs-on: ubuntu-latest
+    env: 
+      trainer: akshaya
     steps:
-     - name: create sample file
+     - name: print a message
        run: |
-        mkdir output
-        echo hello artifact action > output/hello.txt
-     - name: upload
-       uses: actions/upload-artifact@v7
-       with:
-        name: build file
-        path: output/ 
+       echo this is $topic 
+       echo trainer name $trainer
   deploy:
     needs: build
     runs-on: ubuntu-latest
     steps:
-     - name: dowload
-       uses: actions/download-artifact@v7
-       with:
-        name: build file
-     - name: Read file content
-       run: cat hello.txt
+     - name: print a message
+       env:
+         course: Devops
+       run: echo course name $course
