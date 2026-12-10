@@ -10,8 +10,8 @@ jobs:
     steps:
      - name: print a message
        run: |
-       echo this is $topic 
-       echo trainer name $trainer
+        echo this is $topic 
+        echo trainer name $trainer
   deploy:
     needs: build
     runs-on: ubuntu-latest
