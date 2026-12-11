@@ -10,10 +10,10 @@ jobs:
        uses: actions/checkout@v7
 
      - name: build docker image
-       run: docker build -t $IMAGE_NAME:v${{ github.run_attepmt }} .
+       run: docker build -t $IMAGE_NAME:v${{ github.run_id }} .
 
      - name: start container
-       run: docker run -d --name app-test -p 80:80 $IMAGE_NAME:v${{ github.run_attepmt }}
+       run: docker run -d --name app-test -p 80:80 $IMAGE_NAME:v${{ github.run_id }}
 
      - name: health check
        run: |
